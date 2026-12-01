@@ -340,7 +340,7 @@
 
         <section aria-labelledby="h-skills">
           <h2 id="h-skills">Skills</h2>
-          <ul class="skills"><li><span class="label">Data:</span> API Development</li><li><span class="label">Programming Languages:</span> HTML, JavaScript, PHP, Rust</li><li><span class="label">Deployment Tools:</span> GitHub Actions</li><li><span class="label">Methodologies:</span> Systems Design</li><li><span class="label">Frameworks:</span> Next.js</li></ul>
+          <ul class="skills"><li><span class="label">Data:</span> API Development, ETL</li><li><span class="label">AI:</span> Generative AI, Large Language Models</li><li><span class="label">Programming Languages:</span> HTML, JavaScript, PHP, Rust, Python</li><li><span class="label">Design Patterns:</span> Software Design Patterns</li><li><span class="label">Deployment Tools:</span> GitHub Actions, Helm</li><li><span class="label">Cloud Technologies:</span> Amazon EKS, Amazon Web Services</li><li><span class="label">Libraries:</span> AngularJS, Drizzle ORM</li><li><span class="label">Methodologies:</span> Systems Design</li><li><span class="label">Frameworks:</span> Next.js, CakePHP, WordPress</li></ul>
         </section>
 
         
@@ -372,8 +372,8 @@
         levels: ['Highlights only', 'Most relevant', 'Balanced', 'Extensive', 'Everything'] },
       { key: 'verbosity', label: 'Verbosity', min: 1, max: 4, def: 1,
         levels: ['Summaries only', 'Top accomplishments', 'More accomplishments', 'Everything'] },
-      { key: 'skills', label: 'Skills', min: 1, max: 4, def: 1,
-        levels: ['Top 8', 'Top 16', 'Top 32', 'All'] },
+      { key: 'skills', label: 'Skills', min: 1, max: 3, def: 1,
+        levels: ['Top 20', 'Top 50', 'All'] },
       { key: 'recs', label: 'Recommendations', min: 0, max: 6, def: 0,
         levels: ['None', '1', '2', '3', '4', '5', '6'] },
     ];
@@ -381,7 +381,7 @@
     const FULL_ENTRY_MIN_RELEVANCE = { 1: 9, 2: 7, 3: 5, 4: 3, 5: 0 };   // detail; below this an entry is one line
     const ACCOMPLISHMENTS = { 1: 0, 2: 3, 3: 6, 4: Infinity };           // verbosity
     const TECHNOLOGIES = { 1: 0, 2: 6, 3: 10, 4: Infinity };             // verbosity
-    const SKILL_COUNT = { 1: 8, 2: 16, 3: 32, 4: Infinity };             // skills
+    const SKILL_COUNT = { 1: 20, 2: 50, 3: Infinity };                   // skills
 
     const app = document.getElementById('app');
     const controls = document.getElementById('controls');
