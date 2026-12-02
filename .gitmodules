@@ -18,3 +18,7 @@
 	path = resume-2026.11-develop
 	url = https://github.com/danieljpost/resume-json
 	branch = 2026.11-develop
+[submodule "resume-2026.12-develop"]
+	path = resume-2026.12/develop
+	url = https://github.com/danieljpost/resume-json
+	branch = 2026.12-develop
