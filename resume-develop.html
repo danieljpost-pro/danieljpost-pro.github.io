@@ -13,6 +13,9 @@
   JavaScript (ATS fetchers, AI assistants, link previews) get the full default resume.
   With JavaScript, the page re-renders itself from the data whenever URL parameters are set.
 
+  Data: the resume.json files are copied from danieljpost/resume-json by tools/sync_data.py
+  (sources in tools/data_sources.json); run it before build_static.py to pick up new data.
+
   URL parameters: tier, detail, verbosity, skills, recs, clientid (locks to a profile in
   clients/clients.json; the profile wins), data=anon (anonymized test data).
 -->
