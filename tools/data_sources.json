@@ -1,0 +1,12 @@
+{
+  "about": "Where each served resume.json comes from. tools/sync_data.py downloads resume.json from the latest commit of each branch and writes it to the path. Add an entry to publish a new version.",
+  "repo": "danieljpost/resume-json",
+  "sources": [
+    { "path": "resume-json/resume.json", "branch": "master" },
+    { "path": "resume/resume.json", "branch": "master" },
+    { "path": "resume-develop/resume.json", "branch": "develop" },
+    { "path": "v1/resume.json", "branch": "develop" },
+    { "path": "resume-2026.11-develop/resume.json", "branch": "2026.11-develop" },
+    { "path": "resume-2026.12/develop/resume.json", "branch": "2026.12-develop" }
+  ]
+}
