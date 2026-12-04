@@ -1,7 +1,7 @@
 {
   "$id": "https://danieljpost.pro/resume-develop/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": 20261203,
+  "updated": "2026-12-04",
   "branch": "develop",
   "tag": "2026.12-develop",
   "versions": {
@@ -10,7 +10,6 @@
     "2026.08": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.08/resume.json",
     "2026.08-develop": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.08-develop/resume.json",
     "2026.12": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.12/resume.json",
-    "2026.12-develop": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.12-develop/resume.json",
     "developraw": "https://raw.githubusercontent.com/danieljpost/resume-json/develop/resume.json",
     "masterraw": "https://raw.githubusercontent.com/danieljpost/resume-json/master/resume.json"
   },
@@ -203,9 +202,9 @@
       "shortDesc": "Independent software consultant since 2009, brought in to take over existing systems and ship what the client needs, with the work documented for whoever comes next.",
       "longDesc": "Contract work through Daniel J. Post Consulting since 2009, for clients that range from Target, Mayo Clinic and U.S. Bank to small businesses and startups. Most engagements start inside a codebase someone else wrote. Every one aims at the same things. Interfaces should be accessible and responsive, and code should be reusable and robust enough to keep working after the contract ends.",
       "blurbs": {
-        "Software Engineer": "Software engineer with 20+ years of experience, most of it as a consultant inside codebases someone else started. Engagements have run from a few weeks on an unfamiliar PHP app to building a Rust platform from nothing. Each one ends with the work documented, so the next developer starts where the last one stopped.",
-        "Back End": "Builds and maintains back ends in PHP across many of its frameworks, and lately in Rust. Client work usually means fitting into the services and databases already in place, and leaving them more dependable than they were found.",
-        "Front End": "Builds front ends that are accessible and responsive from the start, the standard on every client project since 2009. The work has ranged from clickable prototypes for large enterprises to production interfaces in React and in Rust compiled to WebAssembly.",
+        "Software Engineer": "Software engineer with 20+ years of experience, most of it as a consultant inside codebases someone else started. Engagements have run from a few weeks on an unfamiliar PHP app to directing AI coding agents through a Rust platform built from nothing. Each one ends with the work documented, so the next developer starts where the last one stopped.",
+        "Back End": "Builds and maintains back ends in PHP across many of its frameworks, and lately directs AI coding agents in Rust. Client work usually means fitting into the services and databases already in place, and leaving them more dependable than they were found.",
+        "Front End": "Builds front ends that are accessible and responsive from the start, the standard on every client project since 2009. The work has ranged from clickable prototypes for large enterprises to production interfaces in React.",
         "User Interface": "Turns wireframes and visual designs into working interfaces. That has meant clickable prototypes for enterprise teams to review, and production screens for healthcare and retail clients.",
         "User Experience": "Designs around what the person using the software is trying to get done, and keeps the system's internals out of their way. Content authors and release approvers have both used tools built this way.",
         "Data": "Designs schemas and writes the queries, reports and migrations behind client applications, in MySQL, PostgreSQL and SQL Server. Moving data from an old system to a new one is a recurring part of the work.",
@@ -361,42 +360,42 @@
       "contractorId": "6f219570-cbb1-53fc-b563-357f37b414da",
       "startDate": "2025-09-01",
       "endDate": null,
-      "shortDesc": "Sole engineer on ThreatLVL for Silver Dragon Designs, a Rust platform for running tabletop RPG sessions, with a deterministic rules engine and any language model kept off the critical path.",
-      "longDesc": "Designs and builds ThreatLVL for Silver Dragon Designs through Daniel J. Post Consulting, as its only engineer. The platform helps game masters run tabletop sessions and is not yet released. At its center is a Rust rules library that every service and frontend shares, generated from SRD sources by a Python pipeline. Live session state sits in SpacetimeDB behind a WebSocket gateway, with durable records in PostgreSQL. A second pipeline turns licensed game books into cited answers from a local language model, scored against held-out questions. Significant choices go through a written proposal and a recorded ruling, and no language model may sit on the path that runs the game.",
+      "shortDesc": "Sole engineer on ThreatLVL for Silver Dragon Designs, directing AI coding agents to build a Rust platform for running tabletop RPG sessions, with no language model on the critical path.",
+      "longDesc": "Designs ThreatLVL for Silver Dragon Designs through Daniel J. Post Consulting, as its only engineer. Directs AI coding agents to build it and keeps the specifications, reviews and final decisions. The platform helps game masters run tabletop sessions and is not yet released. At its center is a Rust rules library that every service and frontend shares, generated from SRD sources by a Python pipeline. Live session state sits in SpacetimeDB behind a WebSocket gateway, with durable records in PostgreSQL. A second pipeline turns licensed game books into cited answers from a local language model, scored against held-out questions. Significant choices go through a written proposal and a recorded ruling, and no language model may sit on the path that runs the game.",
       "blurbs": {
-        "Software Engineer": "Only engineer on ThreatLVL, a Rust platform for running tabletop sessions. Built the shared rules library and the Python generator that produces it from SRD sources, then a WebSocket gateway over SpacetimeDB. Decisions go through written proposals and rulings. The best ones came from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch as a stateless forward that dropped none.",
-        "Back End": "Split the back end by what the data needs. SpacetimeDB holds live session state and PostgreSQL holds durable records. Frontends never talk to SpacetimeDB directly; they go through a WebSocket gateway built on Actix Web. At eight concurrent users the first gateway design ran at a 10-second median with 56% of requests dropped. Rebuilt as a stateless per-request forward on a feature branch, it answered in about 230 ms and dropped none.",
-        "Data": "Built two ingestion pipelines. One generates the rules library's Rust code from SRD sources across more than 20 object types, and a full re-ingest proved it idempotent. The other turns licensed PDF game books into chunks tagged with their source page, then answers questions from a local model with citations. Held-out questions score every run. When two independent checks found the same errors in publishers' tables, the policy became to flag source errors and never auto-correct them.",
-        "Administrator": "Runs every machine behind ThreatLVL, each built from base Ubuntu. SSH is key-only, with one key per machine and password login turned off. Sudo is limited to named accounts, and services run under their own accounts behind a firewall. Repositories are mirrored across GitHub, GitLab and Bitbucket, with SSH config keeping several Git identities apart. Python dependencies are hash-locked to a cutoff date, so a compromised new release can't slip in. Stood up k3s with ArgoCD to deploy every component, then set it aside: the virtualization slowed limited hardware and the project didn't need it yet.",
-        "DevOps": "Built ThreatLVL's delivery path. GitLab CI builds and pushes a Docker image for each Rust service, but only after Clippy passes with warnings treated as errors. Every repository has a mirror, and every remote is fetched before work starts, because fixes have landed on one remote only. Prototyped GitOps deployment with Argo CD and Kustomize on k3s, then set it aside when the virtualization slowed limited hardware.",
-        "Front End": "Built ThreatLVL's browser pieces in Rust. A Leptos and WebAssembly client, on a feature branch, takes a player from sign-in to rolling dice in a live room. That meant making the rules library compile to WebAssembly, so its dice RNG became injectable. Server-rendered pages use Tera in Actix Web, and the public sites are built with Zola from a shared CSS package.",
+        "Software Engineer": "Only engineer on ThreatLVL, a Rust platform for running tabletop sessions, built by directing AI coding agents against written specifications. Specified the shared rules library and the Python generator that produces it from SRD sources, then a WebSocket gateway over SpacetimeDB, and reviewed the agents' code. Decisions go through written proposals and rulings. The best ones came from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch as a stateless forward that dropped none.",
+        "Back End": "Split the back end by what the data needs. SpacetimeDB holds live session state and PostgreSQL holds durable records. Frontends never talk to SpacetimeDB directly; they go through a WebSocket gateway on Actix Web, which AI coding agents built to that design. At eight concurrent users the first gateway design ran at a 10-second median with 56% of requests dropped. Rebuilt as a stateless per-request forward on a feature branch, it answered in about 230 ms and dropped none.",
+        "Data": "Directed AI coding agents to build two ingestion pipelines. One generates the rules library's Rust code from SRD sources across more than 20 object types, and a full re-ingest proved it idempotent. The other turns licensed PDF game books into chunks tagged with their source page, then answers questions from a local model with citations. Held-out questions score every run. When two independent checks found the same errors in publishers' tables, the policy became to flag source errors and never auto-correct them.",
+        "Administrator": "Runs every machine behind ThreatLVL, each built from base Ubuntu. SSH is key-only, with one key per machine and password login turned off. Sudo is limited to named accounts, and services run under their own accounts behind a firewall. Repositories are mirrored across GitHub, GitLab and Bitbucket, with SSH config keeping several Git identities apart. Python dependencies are hash-locked to a cutoff date, so a compromised new release can't slip in. A k3s and Argo CD deployment was tried, then set aside: the virtualization slowed limited hardware and the project didn't need it yet.",
+        "DevOps": "Designed ThreatLVL's delivery path and directed AI coding agents to build it. GitLab CI builds and pushes a Docker image for each Rust service, but only after Clippy passes with warnings treated as errors. Every repository has a mirror, and every remote is fetched before work starts, because fixes have landed on one remote only. A GitOps prototype with Argo CD and Kustomize on k3s was set aside when the virtualization slowed limited hardware.",
+        "Front End": "Directed AI coding agents to build ThreatLVL's browser pieces in Rust, and reviewed the result. A Leptos and WebAssembly client, on a feature branch, takes a player from sign-in to rolling dice in a live room. The rules library compiles to WebAssembly through an injectable dice RNG. Server-rendered pages use Tera in Actix Web, and the public sites are built with Zola from a shared CSS package.",
         "Consulting": "Works for Silver Dragon Designs through Daniel J. Post Consulting, as ThreatLVL's sole engineer. Turned the client's product vision into requirements, architecture recommendations and an infrastructure design, working with the client and legal counsel. Every significant change starts as a written proposal and ends in a recorded ruling. That record is why two large reversals, a rules data model and a session gateway, could be made on evidence.",
         "Team Lead": "As ThreatLVL's only engineer, set the standards a future team will inherit. Architectural rules are locked in writing, among them that the rules library is the single home of game logic and that no language model sits on the critical path. Open questions, parked options and rulings share one decisions log. A pre-commit hook keeps licensed book content out of version control, so a careless commit can't leak it. Directs AI coding agents through much of the implementation and keeps the specifications, reviews and final decisions."
       },
       "responsibilities": [
-        "Own the architecture and implementation of a 14-repository platform as its sole engineer",
+        "Own the architecture of a 14-repository platform as its sole engineer, directing AI coding agents through the implementation",
         "Turn the client's product vision into requirements and architecture recommendations, with the client and legal counsel",
-        "Build and maintain the Rust rules library that every service and frontend shares",
+        "Specify and review the Rust rules library that every service and frontend shares",
         "Design how live state in SpacetimeDB and durable state in PostgreSQL divide the work",
-        "Build the pipelines that generate rules data from SRD sources and turn licensed books into cited answers",
+        "Direct the agents building the pipelines that generate rules data from SRD sources and turn licensed books into cited answers",
         "Keep licensed third-party content out of open code, by structure and by commit-time checks",
         "Run the build path, from Clippy-gated GitLab CI and Docker images to mirrored repositories",
         "Record every proposal and ruling in a planning vault",
         "Measure each layer on modest reference hardware before committing to it"
       ],
       "accomplishments": [
-        "Rebuilt the WebSocket gateway as a stateless per-request forward after a load test at eight users showed a 10-second median and 56% of requests dropped; the new design answered in about 230 ms with none dropped (feature branch)",
-        "Collapsed a parallel D&D 5e 2014/2024 data tree into 2024 deltas over a 2014 base once the duplication proved unmaintainable, and locked that model as an architectural rule",
+        "Called for a stateless rebuild of the WebSocket gateway after a load test at eight users showed a 10-second median and 56% of requests dropped; the new design answered in about 230 ms with none dropped (feature branch)",
+        "Decided to collapse a parallel D&D 5e 2014/2024 data tree into 2024 deltas over a 2014 base once the duplication proved unmaintainable, and locked that model as an architectural rule",
         "A Python generator emits the rules library's Rust from SRD sources across more than 20 object types; a full re-ingest after the merge proved it idempotent",
-        "Built a pipeline that turns licensed game books into page-cited answers from a local model, scored against 130 held-out questions",
+        "Had agents build a pipeline that turns licensed game books into page-cited answers from a local model, scored against 130 held-out questions",
         "Two independent derivations found the same 21 publisher errors in 3,258 table cells, which set the policy to flag source errors and never auto-correct them",
-        "Delivered a vertical slice on feature branches, from sign-up through a SpacetimeDB-backed room to a Leptos and WebAssembly client",
-        "Made the rules library compile to WebAssembly by making its dice RNG injectable, so the same rules run in the browser and on the server",
+        "Directed a vertical slice on feature branches, from sign-up through a SpacetimeDB-backed room to a Leptos and WebAssembly client",
+        "The rules library compiles to WebAssembly through an injectable dice RNG, so the same rules run in the browser and on the server",
         "Every Rust service's CI blocks on Clippy with warnings as errors before the Docker image is built and pushed",
-        "Benchmarked embedding models on the target workstation and chose Jina over Nomic for faster runs and smaller vectors",
+        "Chose Jina over Nomic for faster runs and smaller vectors, from embedding benchmarks on the target workstation",
         "Gitignore rules and a pre-commit hook keep licensed book content out of version control, and per-copy licensee watermarks are stripped from every chunk",
         "Hash-locked Python dependencies behind a supply-chain cutoff date, with no curl-pipe-shell installs",
-        "Prototyped GitOps deployment on k3s with Argo CD and Kustomize, then set it aside because the virtualization slowed limited hardware and the project didn't need it yet"
+        "A GitOps prototype on k3s with Argo CD and Kustomize was set aside because the virtualization slowed limited hardware and the project didn't need it yet"
       ],
       "technologies": [
         {
@@ -2775,18 +2774,18 @@
     "Team Lead"
   ],
   "intros": {
-    "Administrator": "Linux administrator for the platforms under development. Recent work includes AWS EKS clusters that held patient health data, and machines built from base Ubuntu with key-only SSH, limited sudo and per-service accounts.",
-    "DevOps": "DevOps engineer who builds delivery pipelines and the clusters they deploy to. Most recently, a GitHub Actions pipeline to blue-green production on AWS EKS with SHA-pinned approvals, and GitLab CI that blocks every Rust service on Clippy before its Docker image ships.",
-    "Back End": "Back-end developer with 20+ years of PHP and SQL, now also working in Rust. Recent work moved a healthcare platform from Firebase to PostgreSQL and encrypted each patient's records under their own key.",
-    "Front End": "Front-end developer who has built UI prototypes for large enterprises and shipped interfaces in Drupal, React and Next.js. Built responsive, accessible interfaces for Mayo Clinic from functional and design specifications. Current work includes a Rust and WebAssembly client built with Leptos.",
-    "User Experience": "Designs flows around what people are trying to finish. Examples include an ad preview that shows a business owner the ad before paying for it, and a web approval flow that replaced CLI commands for release approvers.",
-    "User Interface": "Has built clickable prototypes for enterprise teams and production interfaces for marketing dashboards and healthcare admin tools.",
-    "Data": "Works on the data behind the product: schemas, migrations and the numbers customers see. Recent work moved a healthcare platform from Firebase to PostgreSQL and built two ingestion pipelines, one of which answers questions from licensed books with page citations.",
-    "Software Engineer": "Software engineer with 20+ years of experience, mostly in PHP and lately in Rust. Prefers to decide with measurements: when a load test showed a gateway dropping over half its requests, the stateless rebuild that followed dropped none.",
-    "Business": "Builds software with the business case in view. For a clinical platform, that meant controls an auditor can check; for a small-business marketing product, numbers its customers could trust.",
-    "Consulting": "Independent consultant since 2009 through Daniel J. Post Consulting. Turns a client's vision into written requirements and recorded decisions, and leaves the work documented so the client's team can run it.",
-    "Team Lead": "Has set the engineering process for small teams, from branching and release rules to code review. Moved one team onto a simpler release flow for its shared library, and keeps decisions written down where the whole team can see them.",
-    "Instructor": "I have over 10 years of experience using Web technology. The best parts of that experience have always been when I could share or explain something complex to a junior developer, or when I could help solve a particularly puzzling problem. "
+    "Administrator": "Linux administrator for secure, well-documented servers and container clusters, including systems that hold regulated health data. Strongest where access control and least privilege matter most.",
+    "DevOps": "DevOps engineer for teams that want reliable delivery, from CI pipelines to containerized services in the cloud. Focused on releases that are gated, repeatable and easy to roll back.",
+    "Back End": "Back-end developer with 20+ years of experience, working in PHP and now directing AI coding agents in Rust. Suited to systems where data has to stay correct and private, from schema design to per-user encryption.",
+    "Front End": "Front-end developer for interfaces that are responsive and accessible from the start. Comfortable taking functional and design specifications from early prototype to production.",
+    "User Experience": "User experience developer for products where people need to finish a task quickly and with confidence. Strongest at turning steps that only experts could do into flows anyone on the team can use.",
+    "User Interface": "Interface developer for production web apps and clickable prototypes, for enterprise teams and small businesses alike. Focused on interfaces that match their designs in every supported browser.",
+    "Data": "Developer for the data behind a product, from schema design and ingestion pipelines to the reports customers rely on. Experienced with database migrations on live platforms.",
+    "Software Engineer": "Software engineer with 20+ years of experience, working in PHP and now directing AI coding agents in Rust. Full-stack range, with design decisions grounded in measurement.",
+    "Business": "Engineer who keeps the business case in view, for products where compliance or customer trust decides what gets built.",
+    "Consulting": "Independent consultant since 2009 through Daniel J. Post Consulting. Strongest at turning a client's vision into written requirements and recorded decisions, and at leaving work documented so the client's team can run it.",
+    "Team Lead": "Technical lead for small teams that need a clear engineering process, from branching and release rules to code review, with decisions kept in writing where everyone can see them. Experienced directing AI coding agents while specifications, reviews and final decisions stay in human hands.",
+    "Instructor": "Instructor who makes hard skills approachable for learners of any age, from junior developers to kids trying a new sport. Strongest at explaining things plainly and patiently, and at keeping a group safe and engaged. Comfortable teaching skills and safety rules through games and practice, and supervising children while they learn."
   },
   "skillCategories": [
     "Back End",
@@ -4343,7 +4342,7 @@
         "Team Lead"
       ],
       "relevance": 10,
-      "expertise": 9,
+      "expertise": 6,
       "url": "https://www.rust-lang.org"
     },
     {
@@ -4376,7 +4375,7 @@
         "Software Engineer"
       ],
       "relevance": 5,
-      "expertise": 4,
+      "expertise": 3,
       "url": "https://webassembly.org"
     },
     {
@@ -4473,7 +4472,7 @@
         "Software Engineer"
       ],
       "relevance": 7,
-      "expertise": 7,
+      "expertise": 4,
       "url": "https://en.wikipedia.org/wiki/Word_embedding"
     },
     {
@@ -4508,7 +4507,7 @@
         "Software Engineer"
       ],
       "relevance": 8,
-      "expertise": 8,
+      "expertise": 5,
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
     },
     {
@@ -4528,7 +4527,7 @@
         "Administrator"
       ],
       "relevance": 7,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://openid.net/developers/how-connect-works"
     },
     {
@@ -4547,7 +4546,7 @@
         "Software Engineer"
       ],
       "relevance": 7,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://jwt.io/introduction"
     },
     {
@@ -4601,7 +4600,7 @@
         "Data"
       ],
       "relevance": 9,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
     },
     {
@@ -4635,7 +4634,7 @@
         "Data"
       ],
       "relevance": 9,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://en.wikipedia.org/wiki/Statistical_model_validation"
     },
     {
@@ -4652,7 +4651,7 @@
         "Administrator"
       ],
       "relevance": 8,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://en.wikipedia.org/wiki/Inference_engine"
     },
     {
@@ -4673,7 +4672,7 @@
         "Administrator"
       ],
       "relevance": 7,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://ollama.com"
     },
     {
@@ -4798,7 +4797,7 @@
         "DevOps"
       ],
       "relevance": 8,
-      "expertise": 8,
+      "expertise": 5,
       "url": "https://actix.rs"
     },
     {
@@ -6030,7 +6029,7 @@
         "Software Engineer"
       ],
       "relevance": 8,
-      "expertise": 7,
+      "expertise": 5,
       "url": "https://spacetimedb.com"
     },
     {
@@ -6046,7 +6045,7 @@
         "Software Engineer"
       ],
       "relevance": 6,
-      "expertise": 6,
+      "expertise": 4,
       "url": "https://leptos.dev"
     },
     {
@@ -6061,7 +6060,7 @@
         "Software Engineer"
       ],
       "relevance": 5,
-      "expertise": 5,
+      "expertise": 3,
       "url": "https://www.getzola.org"
     },
     {
@@ -6076,7 +6075,7 @@
         "Front End"
       ],
       "relevance": 5,
-      "expertise": 5,
+      "expertise": 3,
       "url": "https://keats.github.io/tera"
     },
     {
@@ -6092,7 +6091,7 @@
         "Software Engineer"
       ],
       "relevance": 5,
-      "expertise": 5,
+      "expertise": 3,
       "url": "https://en.wikipedia.org/wiki/Argon2"
     },
     {
@@ -6106,7 +6105,7 @@
         "DevOps"
       ],
       "relevance": 3,
-      "expertise": 3,
+      "expertise": 2,
       "url": "https://kustomize.io"
     },
     {
@@ -6121,7 +6120,7 @@
         "Administrator"
       ],
       "relevance": 3,
-      "expertise": 3,
+      "expertise": 2,
       "url": "https://k3s.io"
     },
     {
