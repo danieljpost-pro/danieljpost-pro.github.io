@@ -247,7 +247,7 @@
         },
         {
           "skillName": "slack",
-          "relevance": 10
+          "relevance": 1
         },
         {
           "skillName": "rest",
@@ -255,7 +255,7 @@
         },
         {
           "skillName": "zoom",
-          "relevance": 9
+          "relevance": 1
         },
         {
           "skillName": "newrelic",
@@ -617,7 +617,7 @@
         },
         {
           "skillName": "slack",
-          "relevance": 10
+          "relevance": 1
         },
         {
           "skillName": "rest",
@@ -625,7 +625,7 @@
         },
         {
           "skillName": "zoom",
-          "relevance": 9
+          "relevance": 1
         },
         {
           "skillName": "docker",
@@ -952,11 +952,11 @@
         },
         {
           "skillName": "slack",
-          "relevance": 10
+          "relevance": 1
         },
         {
           "skillName": "zoom",
-          "relevance": 10
+          "relevance": 1
         },
         {
           "skillName": "bitvise",
@@ -2577,7 +2577,7 @@
       "longDesc": "Ten-week contract through Imagination Guild on Mindora, a Next.js and TypeScript platform for clinical ADHD and autism assessments that runs on AWS EKS. Because it holds patient health data under GDPR, most of the work went into controls an auditor can check. Patient records moved from Firebase to PostgreSQL, and each patient's data is encrypted under its own key. Access to health data leaves a tamper-evident audit trail, and tests in CI verify GDPR export and erasure. Releases run through a GitHub Actions pipeline to blue-green production, and each promotion is approved against a pinned commit.",
       "blurbs": {
         "Administrator": "Ran Mindora's AWS EKS clusters in eu-west-2 with Helm. The platform held patient health data, so Kubernetes NetworkPolicies restricted pod traffic and PostgreSQL required TLS from cert-manager. Database credentials were split by role. Backups ran as CronJobs with pg_dump and WAL-G. A login check every 15 minutes posted to Discord when sign-in broke. Moving the base image to Debian Trixie cleared 4 critical and 47 high CVEs that Trivy had flagged.",
-        "DevOps": "Built Mindora's GitHub Actions pipeline from pull request to blue-green production on AWS EKS. Pull requests can't merge with failing type checks or unit tests. Each Docker image is built once and configured at runtime, so the image that passed staging is the one that reaches production. Staging approvals are pinned to a commit SHA. Feature branches get preview environments from a fixed pool of slots, each with its own database and TLS that survives redeploys.",
+        "DevOps": "Built Mindora's GitHub Actions pipeline from pull request to blue-green production on AWS EKS. Pull requests can't merge with failing type checks or unit tests. Each Docker image is built once and configured at runtime, so the image that passed staging is the one that reaches production. Staging approvals are pinned to a commit SHA. Feature branches get preview environments from a fixed pool of slots, each with its own database and TLS that survives redeploys. Deploy results, Trivy findings and failed login checks post to separate Discord channels through webhooks.",
         "Back End": "Moved Mindora from Firebase to PostgreSQL with Drizzle ORM, behind a repository layer that keeps server-only code out of the browser. Each patient's data is encrypted with its own AES-256-GCM key, wrapped by a master key, so destroying that key makes the records unreadable. PHI access is logged on 32 API routes. A key cache was dropped once it went stale across pods, because serving the wrong key is worse than a slower lookup.",
         "Data": "Owned the patient-data lifecycle on PostgreSQL. Replaced a full-table patient scan with an indexed JSONB query and batched away a dashboard N+1. Audit-log retention is enforced automatically, and S3 paths are organized by patient so one person's records can be exported or erased together. GDPR export is verified in CI, and an end-to-end test on synthetic patients covers erasure.",
         "Front End": "Built Mindora's admin and release screens in Next.js, React and TypeScript, working with the team's front-end developer. Approvers manage users, review approval history and edit the changelog in the browser. Branded ID types run from the API through hooks to components, so the compiler rejects a patient ID passed where a clinician ID belongs.",
@@ -2605,7 +2605,8 @@
         "Each production promotion records the approved commit SHA and the approver's role, and deployment webhooks are verified with HMAC-SHA256",
         "Replaced a full-table patient scan with indexed JSONB queries and moved primary keys to UUIDv7",
         "When the cluster had no GPU nodes, pulled GPU avatar rendering out of staging and production and moved Ollama into its own namespace",
-        "Cleared 4 critical and 47 high Trivy CVEs by moving the Docker base image to Debian Trixie"
+        "Cleared 4 critical and 47 high Trivy CVEs by moving the Docker base image to Debian Trixie",
+        "Moved the pipeline's notifications from a Slack bot to Discord webhooks, routing deploy results, Trivy findings and failed login checks into separate CI, release and alert channels"
       ],
       "technologies": [
         {
@@ -2727,6 +2728,14 @@
         {
           "skillName": "ollama",
           "relevance": 5
+        },
+        {
+          "skillName": "discord-api",
+          "relevance": 6
+        },
+        {
+          "skillName": "webhooks",
+          "relevance": 7
         }
       ]
     },
@@ -3549,7 +3558,7 @@
         "Consulting",
         "Team Lead"
       ],
-      "relevance": 5,
+      "relevance": 1,
       "expertise": 6,
       "url": "https://slack.com"
     },
@@ -5269,7 +5278,7 @@
       "_id": "898126f3-c52a-5147-9636-6149c1949ee0",
       "sname": "discord-api",
       "name": "Discord API",
-      "description": "The Discord developer platform used to build bots and deliver automated notifications into team channels",
+      "description": "The Discord developer platform, used to deliver automated notifications into team channels through webhooks",
       "category": "Back End",
       "kind": "platform",
       "tiers": [
