@@ -1,7 +1,7 @@
 {
   "$id": "https://danieljpost.pro/resume-develop/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "branch": "develop",
   "tag": "2026.12-develop",
   "versions": {
@@ -1001,11 +1001,11 @@
       ],
       "accomplishments": [
         "Shipped Google My Business support end to end across all five repositories, from account linking and review responses to posts, deals and the go-live that removed its feature gate",
-        "Delivered LinkedIn business-page support, then moved every LinkedIn API client to a shared OAuth 2.0 client and rotated the developer credentials in three repositories",
+        "Delivered LinkedIn business-page support and rotated the developer credentials in three repositories",
         "A Google Rankings API endpoint in the shared library, built with PHPUnit tests alongside it, fed monthly ranking-change views and NearSay and Maps rankings",
         "Rebuilt the monthly customer newsletter's email markup and corrected its 30-day growth math and deal-claim totals, so the email matched the dashboard",
         "Facebook and Instagram ad previews let a business check an ad on desktop or mobile before paying; they shipped behind feature gates",
-        "Removed about 7,800 lines of code across three repositories in one rework",
+        "Replaced two hand-rolled OAuth 1.0a LinkedIn libraries with one OAuth 2.0 client behind the shared social-network interface, removing about 9,000 lines across four repositories",
         "Ran a research spike on a production memory leak in the newsletter service and fixed a recurring Monthly Performance Email failure",
         "Every component that calls Google APIs moved to the current Google API client, across the dashboard and back-end services",
         "Reconciled audience numbers that disagreed between the dashboard's email and social tables, and optimized the SQL behind it",
