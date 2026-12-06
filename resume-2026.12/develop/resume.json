@@ -1953,14 +1953,15 @@
       "companyId": "1d1c49ae-6883-55b9-aee6-e445b841c755",
       "startDate": "2024-07-15",
       "endDate": "2024-12-08",
-      "shortDesc": "Loaded, unloaded and scanned packages on overnight shifts at FedEx",
-      "longDesc": "Unloaded and loaded trailers, scanned packages, and handled heavy and irregular freight on overnight shifts",
+      "shortDesc": "Unloaded, loaded and scanned packages on large trucks on overnight shifts at FedEx",
+      "longDesc": "Unloaded inbound and loaded outbound large trucks, scanned packages, and handled heavy and irregular freight on overnight shifts",
       "blurbs": {
-        "Other": "Overnight package handler at FedEx. Unloaded and loaded trailers, building tight, stable package walls, and scanned packages as they moved. Handled heavy and irregular freight with safe-lifting technique, kept pace in trailer heat and cold, and worked into the holiday peak season with reliable attendance."
+        "Other": "Overnight package handler at FedEx. Unloaded inbound and loaded outbound large trucks, building tight, stable package walls and scanning packages as they moved. Handled heavy and irregular freight with safe-lifting technique, kept pace in trailer heat and cold, and worked into the holiday peak season with reliable attendance."
       },
       "responsibilities": [
-        "Unload inbound trailers and load outbound trailers, building tight, stable package walls",
-        "Scan packages as they are loaded and unloaded",
+        "Unload large inbound trucks",
+        "Load large outbound trucks, building tight, stable package walls",
+        "Scan packages as they are unloaded and loaded",
         "Lift heavy and irregular freight using safe-lifting technique and PPE",
         "Keep pace with the facility's rate standard on overnight shifts, in trailer heat and cold"
       ],
@@ -1982,16 +1983,16 @@
       "companyId": "1d1c49ae-6883-55b9-aee6-e445b841c755",
       "startDate": "2025-09-01",
       "endDate": "2025-10-05",
-      "shortDesc": "Loaded, unloaded and scanned packages on overnight shifts at FedEx",
-      "longDesc": "Unloaded and loaded trailers, scanned packages, and handled heavy and irregular freight on overnight shifts",
+      "shortDesc": "Loaded and scanned packages into delivery vans on overnight shifts at FedEx",
+      "longDesc": "Loaded delivery vans by stop, sorting packages within the van, scanned packages, and handled heavy and irregular freight on overnight shifts",
       "blurbs": {
-        "Other": "Rehired by FedEx as an overnight package handler. Unloaded and loaded trailers, scanned packages, and handled heavy and irregular freight with safe-lifting technique, keeping pace with reliable attendance."
+        "Other": "Rehired by FedEx as an overnight package handler. Loaded delivery vans by stop, sorting packages within the van, scanned packages, and handled heavy and irregular freight with safe-lifting technique, keeping pace with reliable attendance."
       },
       "responsibilities": [
-        "Unload inbound trailers and load outbound trailers, building tight, stable package walls",
-        "Scan packages as they are loaded and unloaded",
+        "Load delivery vans by stop, sorting packages within the van as they are loaded",
+        "Scan packages as they are loaded",
         "Lift heavy and irregular freight using safe-lifting technique and PPE",
-        "Keep pace with the facility's rate standard on overnight shifts, in trailer heat and cold"
+        "Keep pace with the facility's rate standard on overnight shifts"
       ],
       "accomplishments": [
         "Rehired by FedEx for a second stint",
@@ -2093,6 +2094,36 @@
       "accomplishments": [
         "Rehired by Working America to help finish the 2026 election season"
       ],
+      "technologies": []
+    },
+    {
+      "_id": "targetFulfillment",
+      "relevance": 1,
+      "title": "Fulfillment Team Member",
+      "tiers": [
+        "Other"
+      ],
+      "gigType": "employee",
+      "location": "Greater Twin Cities Area",
+      "companyId": "897d2944-49d0-54b5-9ec5-483a21b57d97",
+      "recruiterId": null,
+      "contractorId": null,
+      "startDate": "2020-04-01",
+      "endDate": "2022-03-31",
+      "shortDesc": "Picked and handed off online orders at a Target store during the pandemic",
+      "longDesc": "Picked online orders from the sales floor and backroom with a handheld device, staged them for Order Pickup, and brought Drive Up orders to guests' cars during the pandemic lockdowns",
+      "blurbs": {
+        "Other": "Fulfillment team member at Target during the pandemic lockdowns. Picked online orders from the sales floor and backroom with a handheld device, staged them for Order Pickup, and brought Drive Up orders to guests' cars. Resolved out-of-stock items, worked to pick-time and accuracy standards, and followed contactless-handoff and masking protocols."
+      },
+      "responsibilities": [
+        "Pick online orders from the sales floor and backroom with a handheld device",
+        "Stage completed orders for in-store Order Pickup and hand them to guests",
+        "Bring Drive Up orders out to guests' cars",
+        "Resolve out-of-stock items by finding substitutes or adjusting orders",
+        "Work to pick-time and accuracy standards",
+        "Follow pandemic safety protocols: contactless handoffs, masking and distancing"
+      ],
+      "accomplishments": [],
       "technologies": []
     },
     {
@@ -6672,6 +6703,13 @@
       "type": "employer",
       "fullname": "Working America",
       "url": "https://workingamerica.org"
+    },
+    {
+      "_id": "897d2944-49d0-54b5-9ec5-483a21b57d97",
+      "name": "targetemployer",
+      "type": "employer",
+      "fullname": "Target Corporation",
+      "url": "https://target.com"
     }
   ]
 }
