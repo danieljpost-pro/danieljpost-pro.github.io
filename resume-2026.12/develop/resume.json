@@ -1969,7 +1969,12 @@
         "Worked into the holiday peak season",
         "Kept reliable attendance on overnight shifts"
       ],
-      "technologies": []
+      "technologies": [
+        {
+          "skillName": "material handling",
+          "relevance": 10
+        }
+      ]
     },
     {
       "_id": "fedexPkgHandler2",
@@ -1998,7 +2003,12 @@
         "Rehired by FedEx for a second stint",
         "Kept reliable attendance on overnight shifts"
       ],
-      "technologies": []
+      "technologies": [
+        {
+          "skillName": "material handling",
+          "relevance": 10
+        }
+      ]
     },
     {
       "_id": "verticalendeavors",
@@ -2135,7 +2145,16 @@
       "accomplishments": [
         "Kept reliable attendance"
       ],
-      "technologies": []
+      "technologies": [
+        {
+          "skillName": "material handling",
+          "relevance": 6
+        },
+        {
+          "skillName": "order picking",
+          "relevance": 10
+        }
+      ]
     },
     {
       "_id": "tdxtech",
@@ -2970,7 +2989,8 @@
     "Security & Compliance",
     "Testing & Observability",
     "Architecture & Design",
-    "Workflow & Collaboration"
+    "Workflow & Collaboration",
+    "Operations"
   ],
   "skills": [
     {
@@ -6448,6 +6468,34 @@
       "relevance": 4,
       "expertise": 5,
       "url": "https://en.wikipedia.org/wiki/Pair_programming"
+    },
+    {
+      "_id": "e23a336e-422f-5923-a18a-322ed098a5fd",
+      "sname": "material handling",
+      "name": "Material Handling",
+      "description": "Load, unload and move freight safely, using safe-lifting technique and PPE",
+      "category": "Operations",
+      "kind": "practice",
+      "tiers": [
+        "Other"
+      ],
+      "relevance": 3,
+      "expertise": 3,
+      "url": "https://danieljpost.pro"
+    },
+    {
+      "_id": "7a156097-30c3-58d1-9e0f-6fa57fcd9ab6",
+      "sname": "order picking",
+      "name": "Order Picking",
+      "description": "Pick, stage and hand off customer orders accurately, using a handheld device",
+      "category": "Operations",
+      "kind": "practice",
+      "tiers": [
+        "Other"
+      ],
+      "relevance": 3,
+      "expertise": 3,
+      "url": "https://danieljpost.pro"
     }
   ],
   "companies": [
