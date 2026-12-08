@@ -91,6 +91,11 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-B7691LP01R');
+    // GitHub Pages serves this page at the requested URL, so location is the missing path.
+    gtag('event', 'page_not_found', {
+      missing_path: location.pathname + location.search,
+      referrer: document.referrer || '(direct)'
+    });
   </script>
 </body>
 
