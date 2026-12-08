@@ -26,7 +26,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "resume-2026.11-develop" / "resume.json"
+SRC = ROOT / "resume-json" / "resume.json"
 OUT = ROOT / "anonymized" / "resume.json"
 ANON_NS = uuid.UUID("6f3e2b1a-9c4d-5e8f-a7b6-0d1c2e3f4a5b")
 
@@ -75,6 +75,10 @@ COMPANIES = {
     "MN Center for Energy and the Environment": ("Center for Regional Energy Efficiency", []),
     "Visible Customer": ("ClearView Customer Analytics", []),
     "Search Leaders": ("Pinnacle Search Partners", []),
+    "Silver Dragon Designs": ("Copper Kite Designs", ["Silver Dragon", "SilverDragonDesigns"]),
+    "Cook and James": ("Hartley and Rowe", []),
+    "Vertical Endeavors": ("Summit Line Climbing", []),
+    "Working America": ("Common Ground Workers Alliance", []),
 }
 
 # Other identifying phrases found in the free text (recommender titles, project names).
@@ -122,6 +126,8 @@ def fallback_company(fullname: str) -> str:
 ORDINARY_WORDS = {"target", "horizontal", "lifetime", "life time", "starkey"}
 # Not identifiers: placeholder hosts already present in the source data.
 NOT_IDENTIFYING = {"example.com", "www.example.com"}
+# Hosts many people share: a company URL there is identified by its first path segment, not the host.
+SHARED_HOSTS = {"github.com", "gitlab.com", "linkedin.com", "bitbucket.org"}
 
 
 def literal_pattern(term: str) -> re.Pattern:
@@ -164,7 +170,10 @@ def build_rules(data: dict) -> tuple[list[tuple[str, str]], list[str]]:
         rules += [(a, fake) for a in aliases]
         originals += [full, *aliases]
         if c.get("url"):
-            host = re.sub(r"^https?://(www\.)?", "", c["url"]).split("/")[0]
+            parts = re.sub(r"^https?://(www\.)?", "", c["url"]).split("/")
+            host = parts[0]
+            if host.lower() in SHARED_HOSTS and len(parts) > 1 and parts[1]:
+                host = f"{host}/{parts[1]}"
             originals.append(host)
 
     for i, r in enumerate(data.get("recommendations", [])):

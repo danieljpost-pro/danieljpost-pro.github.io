@@ -11,7 +11,7 @@ rendered markup between the page's marker comments back into the source file:
 Readers that don't run JavaScript (ATS fetchers, AI assistants, link previews) then get
 the same default resume a browser shows.
 
-    python3 tools/build_static.py            # update resume-develop.html in place
+    python3 tools/build_static.py            # update resume.html in place
     python3 tools/build_static.py --check    # exit 1 if the file is out of date
     python3 tools/build_static.py --og-image # also render img/og-sunrise.svg to PNG
 """
@@ -105,7 +105,7 @@ def og_image() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--page", default="resume-develop.html")
+    ap.add_argument("--page", default="resume.html")
     ap.add_argument("--check", action="store_true", help="exit 1 if the page is out of date; write nothing")
     ap.add_argument("--og-image", action="store_true", help="also render img/og-sunrise.svg to PNG")
     args = ap.parse_args()

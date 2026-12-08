@@ -1,16 +1,12 @@
 {
-  "$id": "https://danieljpost.pro/resume-develop/resume.json",
+  "$id": "https://danieljpost.pro/2027.01/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": "2026-12-06",
-  "branch": "develop",
-  "tag": "2026.12-develop",
+  "updated": "2026-12-07",
+  "branch": "2027.01",
+  "tag": "2027.01",
   "versions": {
     "canonical": "https://danieljpost.pro/resume.json",
-    "beta": "https://danieljpost.pro/v1/resume.json",
-    "2026.08": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.08/resume.json",
-    "2026.08-develop": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.08-develop/resume.json",
-    "2026.12": "https://raw.githubusercontent.com/danieljpost/resume-json/refs/tags/2026.12/resume.json",
-    "developraw": "https://raw.githubusercontent.com/danieljpost/resume-json/develop/resume.json",
+    "2027.01": "https://danieljpost.pro/2027.01/resume.json",
     "masterraw": "https://raw.githubusercontent.com/danieljpost/resume-json/master/resume.json"
   },
   "recommendations": [
@@ -5496,7 +5492,7 @@
         "Team Lead"
       ],
       "relevance": 10,
-      "expertise": 9,
+      "expertise": 5,
       "url": "https://docs.github.com/actions"
     },
     {
