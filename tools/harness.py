@@ -16,6 +16,7 @@ Each configuration gets `harness-out/<config>/digest.md` (what the Step 3 agents
     python3 tools/harness.py                  # every configuration
     python3 tools/harness.py --only default anon client-optum
     python3 tools/harness.py --list           # show configuration names
+    python3 tools/harness.py --page resume-develop.html   # another page; writes harness-out/resume-develop/
 
 Optional extractors (pdfminer.six, pypdf, PyMuPDF, Trafilatura) are used when importable and
 reported as SKIP otherwise. To get them without touching the system Python:
@@ -1187,7 +1188,7 @@ def write_summary(digests, site_checks, started):
     ids = sorted({i["id"] for d in digests for i in d["res"].items}, key=lambda x: (len(x), x))
     L = [f"# Harness summary ({date.today().isoformat()})", "",
          f"Page `{PAGE}`, {len(digests)} configuration(s), {time.time() - started:.0f} s. "
-         "Per-configuration detail: `harness-out/<config>/digest.md`.", "",
+         f"Per-configuration detail: `{OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT}/<config>/digest.md`.", "",
          "Status per check is the worst of its sub-checks. SKIP = tool not installed.", "",
          "| Config | Pages | " + " | ".join(ids) + " |", "|---|---|" + "---|" * len(ids)]
     for d in digests:
@@ -1224,10 +1225,19 @@ def vendor():
 
 
 def main():
+    global PAGE, OUT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*", help="configuration names to run (see --list)")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--page", default=PAGE, help=f"page to test (default {PAGE})")
+    ap.add_argument("--out", help="output directory (default harness-out/, or harness-out/<page>/ for another page)")
     args = ap.parse_args()
+
+    if args.page != PAGE:
+        PAGE = args.page
+        OUT = OUT / Path(PAGE).stem
+    if args.out:
+        OUT = Path(args.out).resolve()
 
     source = (ROOT / PAGE).read_text(encoding="utf-8")
     sem = page_semantics(source)
@@ -1247,7 +1257,7 @@ def main():
         configs = [c for c in configs if c["name"] in args.only]
 
     ctx = {"sem": sem, "datasets": datasets, "clients": clients, "vendor": vendor()}
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     started = time.time()
     browser = Browser()          # before the server thread: the browser is forked with preexec_fn
     server = serve()
