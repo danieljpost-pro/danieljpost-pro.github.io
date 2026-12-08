@@ -1,7 +1,7 @@
 # Anonymized resume data
 
 `resume.json` in this folder is a copy of the real resume data
-(`resume-2026.11-develop/resume.json`) with every personal identifier replaced by a plausible
+(`resume-json/resume.json`, the master branch) with every personal identifier replaced by a plausible
 fake. It exists so the resume page can be tested on **third-party resume-parser sites**
 without sending them real personal details.
 
@@ -40,7 +40,7 @@ falls back to a generated name until you do). Add any other identifying phrase t
 ## Making a test PDF
 
 1. Serve the site locally, e.g. `python3 -m http.server 8765`.
-2. Open `http://localhost:8765/resume-develop.html?data=anon` (add `tier=`, slider or `clientid=`
+2. Open `http://localhost:8765/resume.html?data=anon` (add `tier=`, slider or `clientid=`
    parameters as needed).
 3. Click **Export PDF** and save. The file is named `Jordan-R-Ellison-Resume-<Tier>-YYYY-MM-DD.pdf`.
 

@@ -4,9 +4,6 @@
   "sources": [
     { "path": "resume-json/resume.json", "branch": "master" },
     { "path": "resume/resume.json", "branch": "master" },
-    { "path": "resume-develop/resume.json", "branch": "develop" },
-    { "path": "v1/resume.json", "branch": "develop" },
-    { "path": "resume-2026.11-develop/resume.json", "branch": "2026.11-develop" },
-    { "path": "resume-2026.12/develop/resume.json", "branch": "2026.12-develop" }
+    { "path": "2027.01/resume.json", "branch": "2027.01" }
   ]
 }

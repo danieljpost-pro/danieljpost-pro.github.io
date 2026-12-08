@@ -51,7 +51,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_static import ROOT, find_chromium, serve  # noqa: E402
 
-PAGE = "resume-develop.html"
+PAGE = "resume.html"
 SITE = "https://danieljpost.pro/"
 OUT = ROOT / "harness-out"
 CACHE = Path(__file__).resolve().parent / ".cache"
