@@ -1,7 +1,7 @@
 {
   "$id": "https://danieljpost.pro/2027.01/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "branch": "2027.01",
   "tag": "2027.01",
   "versions": {
@@ -1469,6 +1469,10 @@
         {
           "skillName": "mvc",
           "relevance": 9
+        },
+        {
+          "skillName": "etl",
+          "relevance": 7
         }
       ]
     },
