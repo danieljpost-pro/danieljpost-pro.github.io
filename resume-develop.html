@@ -18,6 +18,9 @@
 
   URL parameters: tier, detail, verbosity, skills, recs, clientid (locks to a profile in
   clients/clients.json; the profile wins), data=anon (anonymized test data).
+
+  A client profile may also list `hideSkills`, an array of skill snames to leave out of the
+  Skills section; the next-ranked skills take their places. Job entries are not affected.
 -->
 <!doctype html>
 <html lang="en">
@@ -596,8 +599,9 @@
       if (contracts.length) blocks.push({ key: proprietor ? sortKey(proprietor) : sortKey(contracts[0]), view: consultingBlock(contracts) });
       blocks.sort((a, b) => b.key.localeCompare(a.key));
 
+      const hidden = new Set(profile?.hideSkills ?? []);   // client profiles only; snames
       const tierSkills = skills
-        .filter(s => s.tiers?.includes(tier))
+        .filter(s => s.tiers?.includes(tier) && !hidden.has(s.sname))
         .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0) || (b.expertise ?? 0) - (a.expertise ?? 0) || a.name.localeCompare(b.name))
         .slice(0, SKILL_COUNT[cfg.skills]);
       const skillGroups = (data.skillCategories ?? [])
