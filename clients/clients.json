@@ -23,5 +23,17 @@
       "angularjs", "cakephp", "codeigniter", "coffeescript", "drupal", "jquery", "kohana",
       "magento", "mvc", "svn", "twig", "wordpress", "yii", "yii2", "zf2"
     ]
+  },
+  "solventum": {
+    "name": "Solventum",
+    "tier": "Software Engineer",
+    "detail": 1,
+    "verbosity": 2,
+    "skills": 1,
+    "recs": 2,
+    "hideSkills": [
+      "angularjs", "cakephp", "codeigniter", "coffeescript", "drupal", "jquery", "kohana",
+      "magento", "mvc", "svn", "twig", "wordpress", "yii", "yii2", "zf2"
+    ]
   }
 }
