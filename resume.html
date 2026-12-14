@@ -18,6 +18,10 @@
 
   URL parameters: tier, detail, verbosity, skills, recs, clientid (locks to a profile in
   clients/clients.json; the profile wins), data=anon (anonymized test data).
+
+  A client profile may also list `hideSkills`, an array of skill snames to leave out of the
+  Skills section and each job's Technologies line; the next-ranked skills take their places.
+  Job titles and descriptions are not affected.
 -->
 <!doctype html>
 <html lang="en">
@@ -499,6 +503,7 @@
 
     // ---------- Configuration from the URL (a client profile wins) ----------
     const locked = Boolean(profile);
+    const hidden = new Set(profile?.hideSkills ?? []);   // skill snames this client's resume leaves out
     const clamp = (s, v) => Math.min(s.max, Math.max(s.min, Number.isFinite(+v) && v !== null && v !== '' ? Math.round(+v) : s.def));
     const matchTier = t => tiers.find(x => x.toLowerCase() === String(t ?? '').trim().toLowerCase());
 
@@ -555,7 +560,8 @@
       const summary = [g.blurbs?.[cfg.tier], g.shortDesc].find(nonEmpty);
       const wins = (g.accomplishments ?? []).filter(nonEmpty).filter(a => a !== summary).slice(0, ACCOMPLISHMENTS[cfg.verbosity]);
       const long = cfg.verbosity >= 4 && nonEmpty(g.longDesc) && g.longDesc !== summary ? g.longDesc : null;
-      const tech = [...(g.technologies ?? [])]
+      const tech = (g.technologies ?? [])
+        .filter(t => !hidden.has(t.skillName))
         .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0))
         .slice(0, TECHNOLOGIES[cfg.verbosity])
         .map(t => skillBySname.get(t.skillName)?.name ?? t.skillName);
@@ -597,7 +603,7 @@
       blocks.sort((a, b) => b.key.localeCompare(a.key));
 
       const tierSkills = skills
-        .filter(s => s.tiers?.includes(tier))
+        .filter(s => s.tiers?.includes(tier) && !hidden.has(s.sname))
         .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0) || (b.expertise ?? 0) - (a.expertise ?? 0) || a.name.localeCompare(b.name))
         .slice(0, SKILL_COUNT[cfg.skills]);
       const skillGroups = (data.skillCategories ?? [])
