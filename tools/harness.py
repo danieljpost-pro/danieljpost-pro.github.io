@@ -1246,6 +1246,7 @@ def main():
     datasets = {"default": json.loads((ROOT / src).read_text(encoding="utf-8")),
                 "anon": json.loads((ROOT / anon).read_text(encoding="utf-8"))}
     clients = json.loads((ROOT / "clients" / "clients.json").read_text(encoding="utf-8"))
+    clients = {k: v for k, v in clients.items() if not k.startswith("_")}   # "_comment" is not a client
     configs = configurations(datasets["default"], clients, sem)
     if args.list:
         print("\n".join(c["name"] for c in configs))
