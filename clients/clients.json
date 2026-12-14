@@ -21,7 +21,7 @@
     "recs": 2,
     "hideSkills": [
       "angularjs", "cakephp", "codeigniter", "coffeescript", "drupal", "jquery", "kohana",
-      "magento", "svn", "twig", "wordpress", "yii", "yii2", "zf2"
+      "magento", "mvc", "svn", "twig", "wordpress", "yii", "yii2", "zf2"
     ]
   }
 }
