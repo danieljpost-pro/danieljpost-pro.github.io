@@ -1,7 +1,7 @@
 {
   "$id": "https://danieljpost.pro/2027.01/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "branch": "2027.01",
   "tag": "2027.01",
   "versions": {
@@ -469,6 +469,10 @@
         {
           "skillName": "data modeling",
           "relevance": 8
+        },
+        {
+          "skillName": "caddy",
+          "relevance": 5
         },
         {
           "skillName": "docker",
@@ -1293,9 +1297,9 @@
         "User Experience"
       ],
       "blurbs": {
-        "Software Engineer": "Sole developer of Slingshot, a Zend Framework 2 application whose content and workflow lived in Jira. Designed a query builder and repository layer over JQL, so the rest of the code worked with ordinary domain objects. Conventions went into the code as it was written. When the contract ended, roughly 80 percent of the specification had shipped and the successor carried on without a pause.",
-        "Back End": "Built the PHP back end that made a Jira-backed content management system workable for Target.com. Every read and write went through Jira's REST API, so the hard problems were integration and domain modeling. A query builder turned domain requests into JQL, and a repository layer kept that translation in one place.",
-        "Data": "Modeled Target.com content and its workflow as Jira issues. A query builder retrieved them through JQL, and a repository layer kept those queries out of the rest of the application, so nobody else working on the code had to handle raw JQL.",
+        "Software Engineer": "Sole developer of Slingshot, a Zend Framework 2 application whose content and workflow lived in Jira. Designed a query builder and abstraction layer over JQL, so the rest of the code worked with ordinary domain objects. Conventions went into the code as it was written. When the contract ended, roughly 80 percent of the specification had shipped and the successor carried on without a pause.",
+        "Back End": "Built the PHP back end that made a Jira-backed content management system workable for Target.com. Every read and write went through Jira's REST API, so the hard problems were integration and domain modeling. A query builder turned domain requests into JQL, and an abstraction layer kept that translation in one place.",
+        "Data": "Modeled Target.com content and its workflow as Jira issues. A query builder retrieved them through JQL, and an abstraction layer kept those queries out of the rest of the application, so nobody else working on the code had to handle raw JQL.",
         "Front End": "Turned the project architect's designs into the HTML and JavaScript editing screens the content team used every day, with jQuery driving the forms. Authors wrote in a WYSIWYG editor and checked a live preview before content went to Target.com.",
         "User Interface": "Implemented the project architect's interface designs so that Jira stayed out of sight. Content authors worked in forms with a WYSIWYG editor and a preview, and never saw an issue key or a line of query syntax.",
         "User Experience": "The goal was that content staff never had to know their work lived in Jira. Nobody needed to learn Jira Query Language to publish a page. Because the back end stayed hidden, people with no engineering background took up the tool, and it reached hundreds of users across several Target departments.",
@@ -1312,18 +1316,18 @@
       "startDate": "2013-12-01",
       "endDate": "2014-04-15",
       "shortDesc": "Built the Zend Framework 2 application behind Slingshot, a content management system for Target.com that kept its content in Jira.",
-      "longDesc": "Slingshot was a new content management system for Target.com, with its content and workflow stored as Jira issues. Contracted directly as its sole developer, turning the project architect's design and written specifications into working back-end and HTML code in Zend Framework 2. A query builder and repository layer kept Jira Query Language away from content authors and from later maintainers. Roughly 80 percent of the specification had shipped when the contract ended, and the successor contractor, trained over the final month, finished the rest.",
+      "longDesc": "Slingshot was a new content management system for Target.com, with its content and workflow stored as Jira issues. Contracted directly as its sole developer, turning the project architect's design and written specifications into working back-end and HTML code in Zend Framework 2. A query builder and abstraction layer kept Jira Query Language away from content authors and from later maintainers. Roughly 80 percent of the specification had shipped when the contract ended, and the successor contractor, trained over the final month, finished the rest.",
       "responsibilities": [
         "Build the Zend Framework 2 application for Slingshot, a Target.com content management system that stored its content and workflow in Jira",
         "Turn the project architect's written specifications into back-end and HTML code as the sole developer",
-        "Keep JQL behind a query builder and repository layer, so content staff never write a query",
+        "Keep JQL behind a query builder and abstraction layer, so content staff never write a query",
         "Build the editing screens in JavaScript and jQuery, with a WYSIWYG editor and live preview",
         "Configure and deploy the shared development server, and keep the code in a shared GitHub repository",
         "Train the tool's users one on one, and prepare the incoming contractor to take over"
       ],
       "accomplishments": [
         "Delivered the Zend Framework 2 application that made a Jira-backed content management system workable for Target.com, as its only developer",
-        "A query builder and repository layer hid JQL, so no content author or later maintainer had to learn it",
+        "A query builder and abstraction layer hid JQL, so no content author or later maintainer had to learn it",
         "Built the editing screens the content team used daily, with a WYSIWYG editor and live preview in JavaScript and jQuery",
         "Roughly 80 percent of the written specification shipped before the contract ended",
         "Trained the successor contractor over the final month and walked through each open task, so development continued without a pause",
@@ -3519,6 +3523,23 @@
       "url": "https://www.nginx.com"
     },
     {
+      "_id": "3fc39c24-b641-58d0-8f71-fadbf08898c6",
+      "sname": "caddy",
+      "name": "Caddy",
+      "description": "Caddy is a web server and reverse proxy that obtains and renews TLS certificates automatically",
+      "category": "Back End",
+      "kind": "tool",
+      "tiers": [
+        "Administrator",
+        "DevOps",
+        "Back End",
+        "Software Engineer"
+      ],
+      "relevance": 5,
+      "expertise": 3,
+      "url": "https://caddyserver.com"
+    },
+    {
       "_id": "d47bc1d3-5278-5f70-81b5-55773b69a3c5",
       "sname": "s3",
       "name": "S3",
@@ -5518,7 +5539,7 @@
         "Administrator"
       ],
       "relevance": 9,
-      "expertise": 8,
+      "expertise": 5,
       "url": "https://helm.sh"
     },
     {
@@ -5557,7 +5578,7 @@
         "Administrator"
       ],
       "relevance": 9,
-      "expertise": 8,
+      "expertise": 5,
       "url": "https://aws.amazon.com/eks"
     },
     {
