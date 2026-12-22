@@ -167,6 +167,8 @@
     .btn:hover { border-color: var(--accent); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
     .btn svg { width: 16px; height: 16px; }
+    .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; }
+    .toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 
     /* ---------- Resume ---------- */
     .hero { margin-bottom: 24px; }
@@ -213,6 +215,7 @@
       display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
     }
     .error { color: var(--warm); margin-bottom: 16px; }
+    .generated-at { margin-top: 10px; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
 
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -251,6 +254,7 @@
       .rec { break-inside: avoid; }
       .rec blockquote { border-left: 0; padding-left: 0; }
       .rec .by { padding-left: 0; }
+      .generated-at { margin-top: 14px; font-size: 9pt; break-inside: avoid; }
     }
   </style>
 </head>
@@ -276,11 +280,11 @@
           <h2 id="h-experience">Experience</h2>
           <div class="job firm">
         <h3 class="job-title">Daniel J. Post Consulting, Inc</h3>
-        <p class="job-meta">Principal Consultant | Greater Twin Cities Area | 2009-01 – Present (17 yrs 11 mos)</p>
+        <p class="job-meta">Principal Consultant | Greater Twin Cities Area | 2009-01 – Present (18 yrs)</p>
         <p>Software engineer with 20+ years of experience, most of it as a consultant inside codebases someone else started. Engagements have run from a few weeks on an unfamiliar PHP app to directing AI coding agents through a Rust platform built from nothing. Each one ends with the work documented, so the next developer starts where the last one stopped.</p>
         <div class="contracts"><div class="job">
         <h4 class="job-title">Principal Engineer (solo)</h4>
-        <p class="job-meta">Silver Dragon Designs | Minneapolis, MN (Remote) | 2025-09 – Present (1 yr 3 mos)</p>
+        <p class="job-meta">Silver Dragon Designs | Minneapolis, MN (Remote) | 2025-09 – Present (1 yr 4 mos)</p>
         <p>Only engineer on ThreatLVL, a Rust platform for running tabletop sessions, built by directing AI coding agents against written specifications. Specified the shared rules library and the Python generator that produces it from SRD sources, then a WebSocket gateway over SpacetimeDB, and reviewed the agents' code. Decisions go through written proposals and rulings. The best ones came from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch as a stateless forward that dropped none.</p>
         
         
@@ -316,7 +320,7 @@
       </div><div class="job">
         <h4 class="job-title">Software Architect &amp; Developer</h4>
         <p class="job-meta">Target Corporation | Minneapolis | 2013-12 – 2014-04 (4 mos)</p>
-        <p>Sole developer of Slingshot, a Zend Framework 2 application whose content and workflow lived in Jira. Designed a query builder and repository layer over JQL, so the rest of the code worked with ordinary domain objects. Conventions went into the code as it was written. When the contract ended, roughly 80 percent of the specification had shipped and the successor carried on without a pause.</p>
+        <p>Sole developer of Slingshot, a Zend Framework 2 application whose content and workflow lived in Jira. Designed a query builder and abstraction layer over JQL, so the rest of the code worked with ordinary domain objects. Conventions went into the code as it was written. When the contract ended, roughly 80 percent of the specification had shipped and the successor carried on without a pause.</p>
         
         
         
@@ -347,15 +351,17 @@
 
         <section aria-labelledby="h-skills">
           <h2 id="h-skills">Skills</h2>
-          <ul class="skills"><li><span class="label">Back End:</span> PHP, API Development, CakePHP, Python, Rust, WordPress, Drizzle ORM</li><li><span class="label">Front End:</span> HTML, JavaScript, Next.js, AngularJS</li><li><span class="label">Data:</span> ETL</li><li><span class="label">AI:</span> Generative AI, Large Language Models</li><li><span class="label">DevOps &amp; Infrastructure:</span> GitHub Actions, Amazon EKS, Amazon Web Services, Helm</li><li><span class="label">Architecture &amp; Design:</span> Systems Design, Software Design Patterns</li></ul>
+          <ul class="skills"><li><span class="label">Back End:</span> PHP, API Development, CakePHP, Python, Rust, WordPress, Drizzle ORM</li><li><span class="label">Front End:</span> HTML, JavaScript, Next.js, AngularJS, CSS</li><li><span class="label">Data:</span> ETL</li><li><span class="label">AI:</span> Generative AI, Large Language Models</li><li><span class="label">DevOps &amp; Infrastructure:</span> GitHub Actions, Amazon Web Services</li><li><span class="label">Architecture &amp; Design:</span> Systems Design, Software Design Patterns, Technical Design Documentation</li></ul>
         </section>
 
         
 
         <div class="site-footer">
-          <span>Generated from resume.json (2027.01), data updated 2026-12</span>
+          <span>Generated <time datetime="2026-12-21">2026-12-21</time> from resume.json (2027.01), data updated 2026-12</span>
           <span><a href="/">danieljpost.pro</a></span>
-        </div></main>
+        </div>
+
+        </main>
     <!-- STATIC:END -->
   </div>
   <p class="visually-hidden" id="announce" role="status"></p>
@@ -515,6 +521,9 @@
       return cfg;
     };
     let cfg = readConfig();
+    // "This resume was generated at {URL}" line; off by default, kept in the URL as genlink=1.
+    const readGenLink = () => new URLSearchParams(location.search).get('genlink') === '1';
+    let genLink = readGenLink();
 
     const writeUrl = (push = false) => {
       const url = new URL(location.href);
@@ -657,9 +666,11 @@
         </section>` : ''}
 
         <div class="site-footer">
-          <span>Generated from resume.json${data.tag ? ` (${data.tag})` : ''}${updated ? `, data updated ${month(updated)}` : ''}</span>
+          <span>Generated <time datetime="${today}">${today}</time> from resume.json${data.tag ? ` (${data.tag})` : ''}${updated ? `, data updated ${month(updated)}` : ''}</span>
           <span>${link('/', 'danieljpost.pro')}</span>
-        </div>`.s;
+        </div>
+
+        ${genLink ? html`<p class="generated-at">This resume was generated at ${link(shareUrl(), shareUrl())}</p>` : ''}`.s;
 
       renderHead(intro);
       announce.textContent = `Showing the ${tier} resume${locked ? ` prepared for ${profile.name ?? clientId}` : ''}.`;
@@ -693,10 +704,11 @@
         <button class="btn" type="button" id="share">${ICONS.share}<span>Share link</span></button>
         ${themeButton()}
       </div>`;
+      const genToggle = html`<label class="toggle"><input type="checkbox" name="genlink" ${genLink ? new Raw('checked') : ''}><span>Add “generated at” link</span></label>`;
       controls.innerHTML = locked
-        ? html`<div class="controls" role="region" aria-label="Resume options"><div class="row">${buttons}</div></div>`.s
+        ? html`<div class="controls" role="region" aria-label="Resume options"><div class="row">${buttons}${genToggle}</div></div>`.s
         : html`<div class="controls" role="region" aria-label="Resume options">
-            <div class="row">${buttons}</div>
+            <div class="row">${buttons}${genToggle}</div>
             <details class="tailor" ${matchMedia('(min-width: 900px)').matches ? new Raw('open') : ''}>
             <summary>Tailor this resume</summary>
             <fieldset class="tiers">
@@ -718,6 +730,15 @@
 
     // ---------- Events ----------
     controls.addEventListener('change', e => {
+      if (e.target.name === 'genlink') {
+        genLink = e.target.checked;
+        const url = new URL(location.href);
+        if (genLink) url.searchParams.set('genlink', '1');
+        else url.searchParams.delete('genlink');
+        history.replaceState(null, '', url);
+        render();
+        return;
+      }
       if (e.target.name !== 'tier') return;
       cfg.tier = e.target.value;
       writeUrl(true);
@@ -767,6 +788,7 @@
     // Back/Forward: re-read the URL and render again.
     addEventListener('popstate', () => {
       cfg = readConfig();
+      genLink = readGenLink();
       renderControls();
       render();
     });
