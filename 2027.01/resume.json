@@ -1,7 +1,7 @@
 {
   "$id": "https://danieljpost.pro/2027.01/resume.json",
   "title": "Daniel J. Post's Resume, as a raw JSON file",
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "branch": "2027.01",
   "tag": "2027.01",
   "versions": {
@@ -198,7 +198,7 @@
       "shortDesc": "Independent software consultant since 2009, brought in to take over existing systems and ship what the client needs, with the work documented for whoever comes next.",
       "longDesc": "Contract work through Daniel J. Post Consulting since 2009, for clients that range from Target, Mayo Clinic and U.S. Bank to small businesses and startups. Most engagements start inside a codebase someone else wrote. Every one aims at the same things. Interfaces should be accessible and responsive, and code should be reusable and robust enough to keep working after the contract ends.",
       "blurbs": {
-        "Software Engineer": "Software engineer with 20+ years of experience, most of it as a consultant inside codebases someone else started. Engagements have run from a few weeks on an unfamiliar PHP app to directing AI coding agents through a Rust platform built from nothing. Each one ends with the work documented, so the next developer starts where the last one stopped.",
+        "Software Engineer": "Usually brought into codebases someone else started, for clients that range from Target, Mayo Clinic and U.S. Bank to small businesses and startups. The work has run from maintaining unfamiliar PHP apps to directing AI coding agents through a platform built from nothing. Each engagement ends with the work documented, so the next developer starts where the last one stopped.",
         "Back End": "Builds and maintains back ends in PHP across many of its frameworks, and lately directs AI coding agents in Rust. Client work usually means fitting into the services and databases already in place, and leaving them more dependable than they were found.",
         "Front End": "Builds front ends that are accessible and responsive from the start, the standard on every client project since 2009. The work has ranged from clickable prototypes for large enterprises to production interfaces in React.",
         "User Interface": "Turns wireframes and visual designs into working interfaces. That has meant clickable prototypes for enterprise teams to review, and production screens for healthcare and retail clients.",
@@ -332,6 +332,10 @@
         {
           "skillName": "mvc",
           "relevance": 10
+        },
+        {
+          "skillName": "aws",
+          "relevance": 3
         }
       ]
     },
@@ -359,7 +363,7 @@
       "shortDesc": "Sole engineer on ThreatLVL for Silver Dragon Designs, directing AI coding agents to build a Rust platform for running tabletop RPG sessions, with no language model on the critical path.",
       "longDesc": "Designs ThreatLVL for Silver Dragon Designs through Daniel J. Post Consulting, as its only engineer. Directs AI coding agents to build it and keeps the specifications, reviews and final decisions. The platform helps game masters run tabletop sessions and is not yet released. At its center is a Rust rules library that every service and frontend shares, generated from SRD sources by a Python pipeline. Live session state sits in SpacetimeDB behind a WebSocket gateway, with durable records in PostgreSQL. A second pipeline turns licensed game books into cited answers from a local language model, scored against held-out questions. Significant choices go through a written proposal and a recorded ruling, and no language model may sit on the path that runs the game.",
       "blurbs": {
-        "Software Engineer": "Only engineer on ThreatLVL, a Rust platform for running tabletop sessions, built by directing AI coding agents against written specifications. Specified the shared rules library and the Python generator that produces it from SRD sources, then a WebSocket gateway over SpacetimeDB, and reviewed the agents' code. Decisions go through written proposals and rulings. The best ones came from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch as a stateless forward that dropped none.",
+        "Software Engineer": "Only engineer on ThreatLVL, directing AI coding agents to build it against written specifications and reviewing their code. One pipeline turns licensed game books into answers from a local language model, each cited to its source page and scored against held-out questions. Another generates the platform's shared rules library from its source documents. Decisions come from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch and dropped none.",
         "Back End": "Split the back end by what the data needs. SpacetimeDB holds live session state and PostgreSQL holds durable records. Frontends never talk to SpacetimeDB directly; they go through a WebSocket gateway on Actix Web, which AI coding agents built to that design. At eight concurrent users the first gateway design ran at a 10-second median with 56% of requests dropped. Rebuilt as a stateless per-request forward on a feature branch, it answered in about 230 ms and dropped none.",
         "Data": "Directed AI coding agents to build two ingestion pipelines. One generates the rules library's Rust code from SRD sources across more than 20 object types, and a full re-ingest proved it idempotent. The other turns licensed PDF game books into chunks tagged with their source page, then answers questions from a local model with citations. Held-out questions score every run. When two independent checks found the same errors in publishers' tables, the policy became to flag source errors and never auto-correct them.",
         "Administrator": "Runs every machine behind ThreatLVL, each built from base Ubuntu. SSH is key-only, with one key per machine and password login turned off. Sudo is limited to named accounts, and services run under their own accounts behind a firewall. Repositories are mirrored across GitHub, GitLab and Bitbucket, with SSH config keeping several Git identities apart. Python dependencies are hash-locked to a cutoff date, so a compromised new release can't slip in. A k3s and Argo CD deployment was tried, then set aside: the virtualization slowed limited hardware and the project didn't need it yet.",
@@ -1112,11 +1116,15 @@
         {
           "skillName": "mvc",
           "relevance": 10
+        },
+        {
+          "skillName": "aws",
+          "relevance": 3
         }
       ],
       "blurbs": {
         "Back End": "Built Vivial's social integrations in the shared MarketMeSuite PHP library and the API above it. Google My Business support covered account linking, review responses and post publishing. LinkedIn business pages moved onto a shared OAuth 2.0 client. A Google Rankings endpoint shipped with PHPUnit tests written alongside it. Each feature had to land in four repositories together, so changes were sequenced across them.",
-        "Software Engineer": "Worked across all five of Vivial's repositories for 22 months, in PHP, Drupal 7 and JavaScript. The largest features were Google My Business support end to end and LinkedIn business pages on a shared OAuth 2.0 client. Shared-library code carried PHPUnit tests, including the Google Rankings endpoint. When a reviewer showed that a change would break the syndicator build, it was reworked over two rounds.",
+        "Software Engineer": "Worked across all five of Vivial's repositories, in PHP, Drupal 7 and JavaScript. The largest features were Google My Business support end to end and LinkedIn business pages on a shared OAuth 2.0 client. Shared-library code carried PHPUnit tests, including the Google Rankings endpoint. When a reviewer showed that a change would break the syndicator build, it was reworked over two rounds.",
         "Front End": "Built front-end features in Vivial's Drupal dashboard and NearSay sites. Ad previews let a business see a Facebook or Instagram ad on desktop or mobile before paying for it. Google My Business appears throughout the social inbox and account pickers, and every NearSay page gained a \"Review us on Google\" button. Also rebuilt the monthly newsletter's email markup.",
         "User Interface": "Worked out interface details across Vivial's dashboard. Ad previews open in a closable modal with desktop/mobile and Facebook/Instagram toggles. Preview Ad buttons sit in both the update and review flows. Google My Business joined the account dropdowns, and rankings got a shared loading spinner.",
         "User Experience": "Small-business owners ran their social presence from one inbox. Added what made that work for Google My Business and LinkedIn: answering and scheduling replies to reviews, and replying to comments on business-page posts. Unanswered-message counts show what still needs attention. Ad previews let an owner check an ad on desktop or mobile before paying for it.",
@@ -2768,7 +2776,7 @@
         "Front End": "Built Mindora's admin and release screens in Next.js, React and TypeScript, working with the team's front-end developer. Approvers manage users, review approval history and edit the changelog in the browser. Branded ID types run from the API through hooks to components, so the compiler rejects a patient ID passed where a clinician ID belongs.",
         "User Experience": "Staging approvals used to mean running CLI commands. Replaced them with a web approval flow that approvers can use without a terminal. Added title and name-suffix fields so patient records address people the way clinicians do.",
         "User Interface": "Designed Mindora's operator screens. Approval history is paginated, and a feature-freeze card shows whether staging is open to new work. The admin sidebar shows the running app version. Name suffixes display and edit the same way on every kind of record.",
-        "Software Engineer": "Lead engineer for ten weeks on a clinical assessment platform that holds patient health data. Delivered the PostgreSQL migration and per-patient encryption, then an audit trail that shows who touched which record. End-to-end tests seed synthetic patients to check encryption and erasure. Dropped a key cache when it went stale across pods, since correctness mattered more than latency.",
+        "Software Engineer": "Lead engineer on a clinical assessment platform that holds patient health data and runs on AWS. Moved its records from Firebase to PostgreSQL, encrypted each patient's data under its own key, and built the audit trail that shows who touched which record. Releases went through a GitHub Actions pipeline to blue-green production. End-to-end tests on synthetic patients check encryption and erasure. Dropped a key cache when it went stale across pods, since correctness mattered more than latency.",
         "Team Lead": "Set the engineering process for a small team with a front-end developer and the Imagination Guild lead. Commits follow conventional-commit rules that commitlint and Husky enforce, and version numbers come from them. Staging can be frozen before a release. Every production approval records who approved it and in what role.",
         "Business": "Mindora sells clinical assessments, so clinics have to trust how it handles patient data. Turned GDPR obligations into controls a clinic or auditor can check. Each patient's records are encrypted under their own key, with legal holds. Access to health data leaves a tamper-evident trail stored write-once in S3. Production keeps a record of who approved each build and which compliance checks passed.",
         "Consulting": "Contracted through Imagination Guild. Took requirements from its lead, who worked with Mindora's stakeholders, and filled in the detail from the client's existing documents. Left the pipeline and its procedures written down, from branching to hotfixes to secrets, so the client's team could run them after the contract ended."
@@ -3418,7 +3426,7 @@
         "Consulting",
         "Team Lead"
       ],
-      "relevance": 4,
+      "relevance": 9,
       "expertise": 6,
       "url": "https://www.postgresql.org"
     },
@@ -4575,8 +4583,8 @@
         "Software Engineer",
         "Data"
       ],
-      "relevance": 10,
-      "expertise": 7,
+      "relevance": 5,
+      "expertise": 5,
       "url": "https://www.python.org"
     },
     {
@@ -5539,7 +5547,7 @@
         "Administrator"
       ],
       "relevance": 9,
-      "expertise": 5,
+      "expertise": 4,
       "url": "https://helm.sh"
     },
     {
@@ -5557,7 +5565,7 @@
         "Business"
       ],
       "relevance": 9,
-      "expertise": 8,
+      "expertise": 5,
       "url": "https://aws.amazon.com"
     },
     {
@@ -5578,7 +5586,7 @@
         "Administrator"
       ],
       "relevance": 9,
-      "expertise": 5,
+      "expertise": 4,
       "url": "https://aws.amazon.com/eks"
     },
     {
@@ -5598,7 +5606,7 @@
         "Data"
       ],
       "relevance": 6,
-      "expertise": 6,
+      "expertise": 5,
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
     },
     {
