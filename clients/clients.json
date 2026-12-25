@@ -7,10 +7,20 @@
   "optum": {
     "name": "Optum",
     "tier": "Software Engineer",
+    "headline": "Lead Software Engineer",
+    "summary": "Software engineer with 20+ years of experience, now directing AI coding agents and putting language models to work on private documents. Strongest at back ends and data pipelines where records have to stay correct and confidential. Comfortable turning a business need into written requirements, and mentoring the developers who carry the work on.",
     "detail": 1,
     "verbosity": 1,
     "skills": 1,
-    "recs": 0
+    "recs": 0,
+    "fullGigs": [
+      "8e91e4c7-5f2a-5ad2-ad29-1b1fa16edfb1", "acf4ddf5-ae46-5df6-899a-49fe15229b13", "btg", "vivial", "target"
+    ],
+    "showSkills": [
+      "generative ai", "large language models", "retrieval augmented generation", "prompt engineering", "model evaluation",
+      "php", "javascript", "rest", "sql", "postgres", "mssql", "etl", "data modeling",
+      "aws", "docker", "github-actions", "ci/cd", "automated testing", "code-review", "git"
+    ]
   },
   "aim": {
     "name": "AIM Consulting",

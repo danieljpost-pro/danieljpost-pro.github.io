@@ -281,18 +281,18 @@
           <div class="job firm">
         <h3 class="job-title">Daniel J. Post Consulting, Inc</h3>
         <p class="job-meta">Principal Consultant | Greater Twin Cities Area | 2009-01 – Present (18 yrs)</p>
-        <p>Software engineer with 20+ years of experience, most of it as a consultant inside codebases someone else started. Engagements have run from a few weeks on an unfamiliar PHP app to directing AI coding agents through a Rust platform built from nothing. Each one ends with the work documented, so the next developer starts where the last one stopped.</p>
+        <p>Usually brought into codebases someone else started, for clients that range from Target, Mayo Clinic and U.S. Bank to small businesses and startups. The work has run from maintaining unfamiliar PHP apps to directing AI coding agents through a platform built from nothing. Each engagement ends with the work documented, so the next developer starts where the last one stopped.</p>
         <div class="contracts"><div class="job">
         <h4 class="job-title">Principal Engineer (solo)</h4>
         <p class="job-meta">Silver Dragon Designs | Minneapolis, MN (Remote) | 2025-09 – Present (1 yr 4 mos)</p>
-        <p>Only engineer on ThreatLVL, a Rust platform for running tabletop sessions, built by directing AI coding agents against written specifications. Specified the shared rules library and the Python generator that produces it from SRD sources, then a WebSocket gateway over SpacetimeDB, and reviewed the agents' code. Decisions go through written proposals and rulings. The best ones came from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch as a stateless forward that dropped none.</p>
+        <p>Only engineer on ThreatLVL, directing AI coding agents to build it against written specifications and reviewing their code. One pipeline turns licensed game books into answers from a local language model, each cited to its source page and scored against held-out questions. Another generates the platform's shared rules library from its source documents. Decisions come from measurement: a load test showed the first gateway design dropping over half its requests, so it was rebuilt on a feature branch and dropped none.</p>
         
         
         
       </div><div class="job">
         <h4 class="job-title">Lead DevOps &amp; Full-Stack Engineer</h4>
         <p class="job-meta">Mindora AI (via Imagination Guild) | Remote | 2026-01 – 2026-03 (2 mos)</p>
-        <p>Lead engineer for ten weeks on a clinical assessment platform that holds patient health data. Delivered the PostgreSQL migration and per-patient encryption, then an audit trail that shows who touched which record. End-to-end tests seed synthetic patients to check encryption and erasure. Dropped a key cache when it went stale across pods, since correctness mattered more than latency.</p>
+        <p>Lead engineer on a clinical assessment platform that holds patient health data and runs on AWS. Moved its records from Firebase to PostgreSQL, encrypted each patient's data under its own key, and built the audit trail that shows who touched which record. Releases went through a GitHub Actions pipeline to blue-green production. End-to-end tests on synthetic patients check encryption and erasure. Dropped a key cache when it went stale across pods, since correctness mattered more than latency.</p>
         
         
         
@@ -351,13 +351,13 @@
 
         <section aria-labelledby="h-skills">
           <h2 id="h-skills">Skills</h2>
-          <ul class="skills"><li><span class="label">Back End:</span> PHP, API Development, CakePHP, Python, Rust, WordPress, Drizzle ORM</li><li><span class="label">Front End:</span> HTML, JavaScript, Next.js, AngularJS, CSS</li><li><span class="label">Data:</span> ETL</li><li><span class="label">AI:</span> Generative AI, Large Language Models</li><li><span class="label">DevOps &amp; Infrastructure:</span> GitHub Actions, Amazon Web Services</li><li><span class="label">Architecture &amp; Design:</span> Systems Design, Software Design Patterns, Technical Design Documentation</li></ul>
+          <ul class="skills"><li><span class="label">Back End:</span> PHP, API Development, CakePHP, Rust, WordPress, Drizzle ORM</li><li><span class="label">Front End:</span> HTML, JavaScript, Next.js, AngularJS, CSS, Bootstrap</li><li><span class="label">Data:</span> ETL, PostgreSQL</li><li><span class="label">AI:</span> Generative AI, Large Language Models</li><li><span class="label">DevOps &amp; Infrastructure:</span> GitHub Actions</li><li><span class="label">Architecture &amp; Design:</span> Systems Design, Software Design Patterns, Technical Design Documentation</li></ul>
         </section>
 
         
 
         <div class="site-footer">
-          <span>Generated <time datetime="2026-12-21">2026-12-21</time> from resume.json (2027.01), data updated 2026-12</span>
+          <span>Generated <time datetime="2026-12-24">2026-12-24</time> from resume.json (2027.01), data updated 2026-12</span>
           <span><a href="/">danieljpost.pro</a></span>
         </div>
 
@@ -510,6 +510,8 @@
     // ---------- Configuration from the URL (a client profile wins) ----------
     const locked = Boolean(profile);
     const hidden = new Set(profile?.hideSkills ?? []);   // skill snames this client's resume leaves out
+    const pickedSkills = profile?.showSkills && new Set(profile.showSkills);   // exact skills to list, whatever their tier or rank
+    const pickedGigs = profile?.fullGigs && new Set(profile.fullGigs);         // exact jobs to show in full; the rest get one line
     const clamp = (s, v) => Math.min(s.max, Math.max(s.min, Number.isFinite(+v) && v !== null && v !== '' ? Math.round(+v) : s.def));
     const matchTier = t => tiers.find(x => x.toLowerCase() === String(t ?? '').trim().toLowerCase());
 
@@ -547,7 +549,7 @@
     // ---------- Views ----------
     const nonEmpty = s => typeof s === 'string' && s.trim() && !/^fixme$/i.test(s.trim());
     const relevanceOf = g => (typeof g.relevance === 'number' ? g.relevance : 5);
-    const isFull = (g, threshold) => !g.endDate || relevanceOf(g) >= threshold;   // current roles are always detailed
+    const isFull = (g, threshold) => !g.endDate || (pickedGigs ? pickedGigs.has(g._id) : relevanceOf(g) >= threshold);   // current roles are always detailed
     const companyName = id => companies.get(id)?.fullname ?? companies.get(id)?.name ?? '';
     const sortKey = g => `${isoDate(g.endDate) ?? '9999-99-99'}|${isoDate(g.startDate)}`;
     const newestFirst = (a, b) => sortKey(b).localeCompare(sortKey(a));
@@ -612,9 +614,9 @@
       blocks.sort((a, b) => b.key.localeCompare(a.key));
 
       const tierSkills = skills
-        .filter(s => s.tiers?.includes(tier) && !hidden.has(s.sname))
+        .filter(s => (pickedSkills ? pickedSkills.has(s.sname) : s.tiers?.includes(tier)) && !hidden.has(s.sname))
         .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0) || (b.expertise ?? 0) - (a.expertise ?? 0) || a.name.localeCompare(b.name))
-        .slice(0, SKILL_COUNT[cfg.skills]);
+        .slice(0, pickedSkills ? Infinity : SKILL_COUNT[cfg.skills]);
       const skillGroups = (data.skillCategories ?? [])
         .map(cat => [cat, tierSkills.filter(s => s.category === cat)])
         .filter(([, list]) => list.length);
@@ -627,13 +629,13 @@
           String(isoDate(b.when)).localeCompare(String(isoDate(a.when))))
         .slice(0, cfg.recs);
 
-      const intro = [data.intros?.[tier], data.intros?.[DEFAULT_TIER]].find(nonEmpty);
+      const intro = [profile?.summary, data.intros?.[tier], data.intros?.[DEFAULT_TIER]].find(nonEmpty);
       const site = owned?.url && safeUrl(owned.url);
 
       app.innerHTML = html`
         <div class="hero">
           <h1>${me.name}</h1>
-          <p class="headline">${tier}</p>
+          <p class="headline">${profile?.headline ?? tier}</p>
           <p class="contact">${[
             html`${location_}`,
             me.email ? link(`mailto:${me.email}`, me.email) : null,
@@ -690,7 +692,7 @@
         name: me.name,
         ...(me.email && { email: me.email }),
         ...(site && { url: site }),
-        jobTitle: cfg.tier,
+        jobTitle: profile?.headline ?? cfg.tier,
         address: { '@type': 'PostalAddress', addressLocality: location_ },
         ...(owned && { worksFor: { '@type': 'Organization', name: owned.fullname ?? owned.name, ...(site && { url: site }) } }),
       };
