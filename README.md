@@ -7,4 +7,4 @@ You will not find publicly visible code samples here.
 Code Samples for Daniel J. Post Consulting, Inc. are at
 
 1.  [danieljpost-codes](https://github.com/danieljpost-codes) - for individual projects
-1.  [Omnifarious Dev](https://bitbucket.org/account/user/omnifariousdev/projects/CS) - for collaborations with the Omnifarious Group
+1.  [danieljpost-dev](https://github.com/danieljpost-dev) - for selected client projects
