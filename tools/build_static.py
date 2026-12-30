@@ -85,6 +85,11 @@ def build(page: str) -> str:
     return out
 
 
+def undated(html: str) -> str:
+    """The page without its "Generated <date>" footer date, which alone doesn't make it out of date."""
+    return re.sub(r'(Generated <time datetime=")[\d-]+(">)[\d-]+', r"\1\2", html)
+
+
 def og_image() -> None:
     svg, png = ROOT / "img" / "og-sunrise.svg", ROOT / "img" / "og-sunrise.png"
     server = serve()
@@ -116,13 +121,14 @@ def main() -> int:
     path = ROOT / args.page
     current = path.read_text(encoding="utf-8")
     updated = build(args.page)
+    changed = undated(updated) != undated(current)
     if args.check:
-        if updated != current:
+        if changed:
             print(f"{args.page} is out of date: run tools/build_static.py")
             return 1
         print(f"{args.page} is up to date")
         return 0
-    if updated != current:
+    if changed:
         path.write_text(updated, encoding="utf-8")
         print(f"updated {args.page}")
     else:
